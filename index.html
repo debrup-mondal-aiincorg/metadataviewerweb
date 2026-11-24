@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metadata Viewer</title>
+  <meta name="description" content="Upload a file and see its metadata, read by ExifTool.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="page-head">
+    <h1>Metadata Viewer</h1>
+    <p>See the metadata ExifTool finds in a file: camera and location details in photos, authors and edit history in documents, codecs and tags in audio and video.</p>
+  </header>
+
+  <main>
+    <section id="drop" class="drop" aria-label="Upload a file">
+      <input type="file" id="picker" class="visually-hidden" tabindex="-1">
+      <p class="drop-title">Drop a file here</p>
+      <p class="drop-or">or</p>
+      <button type="button" id="choose" class="button primary">Choose a file</button>
+      <p class="drop-note" id="limit-note"></p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <div class="result-head">
+        <h2 id="result-name"></h2>
+        <button type="button" id="another" class="button">Check another file</button>
+      </div>
+
+      <dl id="summary" class="summary"></dl>
+      <p class="note">Browsers share a file's last-modified date but not its created date. Dates stored inside the file are listed with the other tags below.</p>
+
+      <div id="notices"></div>
+
+      <section id="personal" class="panel personal" hidden>
+        <h3>Details that can identify a person, device or place</h3>
+        <dl id="personal-list" class="pairs"></dl>
+        <p id="map" class="map"></p>
+      </section>
+
+      <section class="panel">
+        <h3>Checksums</h3>
+        <dl id="hashes" class="pairs mono"></dl>
+      </section>
+
+      <div class="toolbar">
+        <input type="search" id="filter" placeholder="Filter by tag name or value" aria-label="Filter tags">
+        <span id="count" class="count"></span>
+        <span class="toolbar-actions">
+          <button type="button" id="download-json" class="button">Download JSON</button>
+          <button type="button" id="download-csv" class="button">Download CSV</button>
+        </span>
+      </div>
+
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <p id="engine"></p>
+  </footer>
+</body>
+</html>
